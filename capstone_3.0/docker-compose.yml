@@ -1,0 +1,11 @@
+services:
+  capstone:
+    build: .
+    container_name: capstone_3_0
+    environment:
+      - CAPSTONE_DATA_DIR=/app/data
+      - CAPSTONE_ARTIFACTS_DIR=/app/artifacts
+    volumes:
+      - ./data:/app/data
+      - ./artifacts:/app/artifacts
+    command: ["python", "-m", "capstone_ai.cli.main"]
